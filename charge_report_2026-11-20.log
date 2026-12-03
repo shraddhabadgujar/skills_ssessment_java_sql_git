@@ -1,0 +1,4 @@
+2026-11-20 10:15:02.341|INFO |chargeReq|tid=8f2a|msisdn=966546521098|serviceId=60|amount=5.00|result=SUCCESS|latencyMs=212
+2026-11-20 10:15:03.007|WARN |chargeReq|tid=8f2b|msisdn=966501112233|serviceId=1|amount=2.50|result=FAILED|error=INSUFFICIENT_BALANCE|latencyMs=95
+2026-11-20 10:15:04.880|ERROR|chargeReq|tid=8f2c|msisdn=966509998877|serviceId=60|amount=5.00|result=FAILED|error=OCS_TIMEOUT|latencyMs=3001
+2026-11-20 10:15:05.112|INFO |healthCheck|status=UP
