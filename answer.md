@@ -76,7 +76,7 @@ public class Counter
 }
 
 7. What is the difference between checked and unchecked exceptions? Why is catch(Exception e) {} dangerous in production code?
-Checked exceptions: we can declare these exceptions such as IOEXCEPTION 
+Checked exceptions: we can declare these exceptions such as IOEXCEPTION, FileNotFoundException 
 Unchecked exception: These are runtime exception such as NullPointerException or IllegalArgumentException
 
 catch(Exception e) {}
@@ -112,6 +112,7 @@ Instead if configured connection and read timeouts, it will close the connection
 A3. Spring Boot and REST (6)
 10. What is dependency injection? Why is constructor injection preferred over fieldinjection (@Autowired on a field)? [1]
 11. How do Spring profiles and application-<profile>.properties work? How do you start an app with the local profile? [1]
+
 12. For a REST API, which HTTP status code would you return for: a missing requiredheader, wrong credentials, a resource that does not exist, an unexpected servererror? Why is PUT expected to be idempotent? [2]
 a missing requiredheader - 400
 wrong credentials - 401
@@ -156,7 +157,7 @@ FETCH NEXT 10 ROWS ONLY;
 
 16. You must add a NOT NULL column to a table with 50 million rows used by a liveservice. How do you plan the change and its rollback? [2]
 Since it is live service, so we cant stop the database for this change. Instead we can follow below approach
-Step 1: Alter the table bt adding by default NULL column initially  
+Step 1: Alter the table by adding by default NULL column initially  
 Step 2: Update the application to insert the record along with new column value
 Step 3: Update the value for newly introduced column in historical record (do it in chunks) 
 Step 4: Validate all records contain non NULL value for newly added column 
@@ -171,11 +172,11 @@ If newly added column will not require, we can delete the colum
 A5. Git, Maven and CI (5)
 17. What is the difference between git merge and git rebase ? When should you not rebase? [1]
 git merge - It merges the commits from one branch to another by keeping the commit histories 
-git rebase - it replays the commits on top of the anothe branch and creates new commit IDs 
+git rebase - it replays the commits on top of the another branch and creates new commit IDs 
 If you work on shared branch then you should not use rebase because if other developer had already pulled the code from existing commit then it will not match with the new commits
 
 18. You committed to the wrong branch and have not pushed yet. How do you move the commit to the correct branch? [1]
-#get log --oneline -5
+#git log --oneline -5
 Search and pick the commit_id 
 #git switch expected_branch
 #git cherry-pick commit_id
